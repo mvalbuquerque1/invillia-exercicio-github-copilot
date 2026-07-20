@@ -4,6 +4,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function resetActivitySelect() {
+    activitySelect.innerHTML = '<option value="">-- Select an activity --</option>';
+  }
+
+  function renderParticipants(participants) {
+    if (!participants.length) {
+      return "<p class='participants-empty'>No participants yet.</p>";
+    }
+
+    return `
+      <ul class="participants-list">
+        ${participants.map((participant) => `<li>${escapeHtml(participant)}</li>`).join("")}
+      </ul>
+    `;
+  }
+
   // Function to fetch activities from API
   async function fetchActivities() {
     try {
@@ -12,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Clear loading message
       activitiesList.innerHTML = "";
+      resetActivitySelect();
 
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
@@ -25,6 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <div class="participants-section">
+            <p><strong>Participants:</strong></p>
+            ${renderParticipants(details.participants)}
+          </div>
         `;
 
         activitiesList.appendChild(activityCard);
@@ -62,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messageDiv.textContent = result.message;
         messageDiv.className = "success";
         signupForm.reset();
+        await fetchActivities();
       } else {
         messageDiv.textContent = result.detail || "An error occurred";
         messageDiv.className = "error";

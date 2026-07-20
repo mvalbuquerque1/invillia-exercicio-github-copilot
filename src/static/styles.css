@@ -74,6 +74,58 @@ section h3 {
   margin-bottom: 8px;
 }
 
+.participants-section {
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid #d8e9f7;
+  border-radius: 3px;
+  background-color: #edf6ff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.participants-section p {
+  margin: 0;
+  color: #2d5d8f;
+  font-weight: bold;
+}
+
+.participants-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.participants-list li {
+  padding: 6px 10px;
+  border: 1px solid #c8e0f0;
+  border-radius: 2px;
+  background-color: #caeaf8;
+  color: #2e597f;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.participants-list li::before {
+  content: none;
+}
+
+.participants-empty {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 2px;
+  border: 1px solid #c8e0f0;
+  background-color: #caeaf8;
+  color: #2e597f;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
 .form-group {
   margin-bottom: 15px;
 }

@@ -4,6 +4,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function resetActivitySelect() {
     activitySelect.innerHTML = '<option value="">-- Select an activity --</option>';
   }
@@ -15,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return `
       <ul class="participants-list">
-        ${participants.map((participant) => `<li>${participant}</li>`).join("")}
+        ${participants.map((participant) => `<li>${escapeHtml(participant)}</li>`).join("")}
       </ul>
     `;
   }
